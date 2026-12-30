@@ -188,16 +188,15 @@
   </div>
 
   <script>
-    // أضف أي لعبة أو برنامج جديد هنا
     const ITEMS = [
-      {
-        type: "game",
-        title: "Streets of Rage 3",
-        version: "v1.0",
-        size: "9.79 MB",
-        badge: "مضافة حديثاً 🔥",
-        image: "images/sor3.jpg",
-        info: "استرجع أسطورة القتال الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!
+  {
+    "type": "game",
+    "title": "Streets of Rage 3",
+    "version": "v1.0",
+    "size": "9.79 MB",
+    "badge": "مضافة حديثاً 🔥",
+    "image": "images/sor3.jpg",
+    "info": "استرجع أسطورة القتال الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!
 
 • مطورة من محاكي السيجا بأداء فائق السلاسة.
 • جميع الشيتات، جميع الشخصيات، وجميع المراحل شغالة ومفتوحة.
@@ -205,17 +204,17 @@
 • مجانية 100% — بدون أي إعلانات — خفيفة وسريعة جداً وأوفلاين بالكامل!
 
 حمّلها الآن وعِش متعة التحدي بلا حدود!",
-        mediafire: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/sor3-v1.apk",
-        gdrive: "https://t.me/kaizen_jamal"
-      },
-      {
-        type: "app",
-        title: "Jamal Downloader",
-        version: "v1.0",
-        size: "36.5 MB",
-        badge: "الإصدار الرسمي ⚡",
-        image: "images/downloader.png",
-        info: "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!
+    "mediafire": "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/sor3-v1.apk",
+    "gdrive": "https://t.me/kaizen_jamal"
+  },
+  {
+    "type": "app",
+    "title": "Jamal Downloader",
+    "version": "v1.0",
+    "size": "36.5 MB",
+    "badge": "الإصدار الرسمي ⚡",
+    "image": "images/downloader.png",
+    "info": "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!
 
 • يدعم التحميل من جميع وسائل التواصل الاجتماعي (يوتيوب، فيسبوك، تيك توك، إنستغرام وغيرها).
 • اختر الجودة التي تناسبك: أعلى جودة (HD) أو جودة متوسطة (SD) أو صوت فقط (MP3).
@@ -223,24 +222,28 @@
 • يقوم بتحديث نفسه تلقائياً عند أول دخول ليضمن لك أفضل أداء دائم.
 
 وداعاً للمواقع المليئة بالإعلانات.. كل فيديوهاتك بضغطة زر!",
-        mediafire: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
-        gdrive: "https://t.me/kaizen_jamal"
-      }
-    ];
+    "mediafire": "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
+    "gdrive": "https://t.me/kaizen_jamal"
+  }
+];
+
+    function showInfo(idx) {
+      alert(ITEMS[idx].info);
+    }
 
     function openSection(type) {
       document.getElementById('homeGrid').style.display = 'none';
       document.getElementById('backBtn').style.display = 'inline-block';
       const grid = document.getElementById('itemsGrid');
       grid.style.display = 'grid';
-      const list = ITEMS.filter(i => i.type === type);
-      grid.innerHTML = list.length ? list.map(i => `
+      const list = ITEMS.map((item, idx) => ({ item, idx })).filter(x => x.item.type === type);
+      grid.innerHTML = list.length ? list.map(({ item: i, idx }) => `
         <div class="item-card">
           <div class="cover">${i.image ? `<img src="${i.image}" onerror="this.parentElement.innerHTML='${i.type === 'game' ? '🎮' : '📱'}'">` : (i.type === 'game' ? '🎮' : '📱')}</div>
           ${i.badge ? `<span class="badge">${i.badge}</span>` : ''}
           <h3 style="margin:0;">${i.title}</h3>
-          <div class="meta">${i.version} ·${i.size}</div>
-          <button class="btn btn-info" onclick="alert('${i.info}')">◄ معلومات الإصدار</button>
+          <div class="meta">${i.version} · ${i.size}</div>
+          <button class="btn btn-info" onclick="showInfo(${idx})">◄ معلومات الإصدار</button>
           <a class="btn btn-primary" href="${i.mediafire}" target="_blank">تحميل مباشر (سريع)</a>
           <a class="btn btn-secondary" href="${i.gdrive}" target="_blank">قناة تيلجرام</a>
         </div>
