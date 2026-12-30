@@ -193,12 +193,37 @@
         type: "game",
         title: "Streets of Rage 3",
         version: "v1.0",
-        size: "10.47 MB",
-        badge: "مضافة حديثاً",
+        size: "9.79 MB",
+        badge: "مضافة حديثاً 🔥",
         image: "images/sor3.jpg",
-        info: "يدعم معالجات 32-بت و 64-بت (armeabi-v7a + arm64-v8a) | يعمل أوفلاين بالكامل | أندرويد 5.0+",
-        mediafire: "#",
-        gdrive: "#"
+        info: "استرجع أسطورة القتال الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!
+
+• مطورة من محاكي السيجا بأداء فائق السلاسة.
+• جميع الشيتات، جميع الشخصيات، وجميع المراحل شغالة ومفتوحة.
+• تعمل على البيئتين معاً: الأجهزة الضعيفة (32-بت) والقوية (64-بت).
+• مجانية 100% — بدون أي إعلانات — خفيفة وسريعة جداً وأوفلاين بالكامل!
+
+حمّلها الآن وعِش متعة التحدي بلا حدود!",
+        mediafire: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/sor3-v1.apk",
+        gdrive: "https://t.me/kaizen_jamal"
+      },
+      {
+        type: "app",
+        title: "Jamal Downloader",
+        version: "v1.0",
+        size: "36.5 MB",
+        badge: "الإصدار الرسمي ⚡",
+        image: "images/downloader.png",
+        info: "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!
+
+• يدعم التحميل من جميع وسائل التواصل الاجتماعي (يوتيوب، فيسبوك، تيك توك، إنستغرام وغيرها).
+• اختر الجودة التي تناسبك: أعلى جودة (HD) أو جودة متوسطة (SD) أو صوت فقط (MP3).
+• مجاني بالكامل — بدون إعلانات مزعجة — بدون تهنيج أو تعليق.
+• يقوم بتحديث نفسه تلقائياً عند أول دخول ليضمن لك أفضل أداء دائم.
+
+وداعاً للمواقع المليئة بالإعلانات.. كل فيديوهاتك بضغطة زر!",
+        mediafire: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
+        gdrive: "https://t.me/kaizen_jamal"
       }
     ];
 
@@ -215,8 +240,8 @@
           <h3 style="margin:0;">${i.title}</h3>
           <div class="meta">${i.version} ·${i.size}</div>
           <button class="btn btn-info" onclick="alert('${i.info}')">◄ معلومات الإصدار</button>
-          <a class="btn btn-primary" href="${i.mediafire}" target="_blank">تحميل MediaFire</a>
-          <a class="btn btn-secondary" href="${i.gdrive}" target="_blank">تحميل Google Drive</a>
+          <a class="btn btn-primary" href="${i.mediafire}" target="_blank">تحميل مباشر (سريع)</a>
+          <a class="btn btn-secondary" href="${i.gdrive}" target="_blank">قناة تيلجرام</a>
         </div>
       `).join('') : '<p class="sub" style="text-align:center;grid-column:1/-1;">قريباً سيتم إضافة المحتوى...</p>';
     }
