@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAMAL MODS | مكتبة ألعاب وبرامج الأندرويد</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --border: #233052;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mint: #5eead4;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #172038 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .brand { color: var(--mint); font-size: 13px; letter-spacing: 2px; font-weight: 700; }
+    h1 { margin: 8px 0 6px; font-size: 28px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .hub-card:hover { transform: translateY(-4px); border-color: var(--mint); }
+    .hub-card.apps:hover { border-color: var(--amber); }
+    .hub-icon {
+      font-size: 46px;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(94,234,212,0.12);
+      border: 1px solid rgba(94,234,212,0.35);
+    }
+    .hub-card.apps .hub-icon {
+      background: rgba(245,158,11,0.12);
+      border-color: rgba(245,158,11,0.35);
+    }
+    .hub-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .hub-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .back-btn {
+      display: none;
+      margin-bottom: 16px;
+      background: #1c2642;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .items-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cover {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 48px;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      display: inline-block;
+      margin: 0 auto;
+      background: #fde047;
+      color: #0b1020;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 99px;
+    }
+    .meta { color: var(--muted); font-size: 13px; }
+    .btn {
+      display: block;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .btn-info { background: transparent; color: var(--text); }
+    .btn-primary { background: var(--mint); color: #062522; border: none; }
+    .btn-secondary { background: #1e2942; color: var(--text); }
+    .about {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .social a {
+      text-decoration: none;
+      color: var(--text);
+      background: #1c2642;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">JAMAL MODS APK</div>
+      <h1>مكتبة ألعاب وبرامج الأندرويد</h1>
+      <p class="sub">إعداد وتطوير جمال الهيج أبو عمر — نسخ معدّلة ونظيفة أوفلاين</p>
+    </header>
+
+    <div id="homeGrid" class="home-grid">
+      <div class="hub-card games" onclick="openSection('game')">
+        <div class="hub-icon">🎮</div>
+        <h2>ألعاب أندرويد</h2>
+        <p>ألعاب سيجا الكلاسيكية المعدلة (32-بت و 64-بت أوفلاين)</p>
+      </div>
+      <div class="hub-card apps" onclick="openSection('app')">
+        <div class="hub-icon">📱</div>
+        <h2>برامج أندرويد</h2>
+        <p>تطبيقات وأدوات معدلة ومطورة بأيدي JAMAL MODS</p>
+      </div>
+    </div>
+
+    <button id="backBtn" class="back-btn" onclick="goHome()">↩ العودة للرئيسية</button>
+    <div id="itemsGrid" class="items-grid"></div>
+
+    <section class="about">
+      <h3 style="margin:0 0 8px;">عن المطور — JAMAL MODS</h3>
+      <p class="sub">تطوير وتعديل تطبيقات وألعاب الأندرويد ومحاكيات سيجا للعمل بسلاسة على جميع الأجهزة الضعيفة والقوية.</p>
+      <div class="social">
+        <a href="https://t.me/kaizen_jamal" target="_blank">✈️ تيلجرام</a>
+        <a href="#" target="_blank">▶️ يوتيوب</a>
+        <a href="#" target="_blank">📘 فيسبوك</a>
+      </div>
+    </section>
+
+    <footer>© 2026 JAMAL MODS — جميع الحقوق محفوظة</footer>
+  </div>
+
+  <script>
+    // أضف أي لعبة أو برنامج جديد هنا
+    const ITEMS = [
+      {
+        type: "game",
+        title: "Streets of Rage 3",
+        version: "v1.0",
+        size: "10.47 MB",
+        badge: "مضافة حديثاً",
+        image: "images/sor3.jpg",
+        info: "يدعم معالجات 32-بت و 64-بت (armeabi-v7a + arm64-v8a) | يعمل أوفلاين بالكامل | أندرويد 5.0+",
+        mediafire: "#",
+        gdrive: "#"
+      }
+    ];
+
+    function openSection(type) {
+      document.getElementById('homeGrid').style.display = 'none';
+      document.getElementById('backBtn').style.display = 'inline-block';
+      const grid = document.getElementById('itemsGrid');
+      grid.style.display = 'grid';
+      const list = ITEMS.filter(i => i.type === type);
+      grid.innerHTML = list.length ? list.map(i => `
+        <div class="item-card">
+          <div class="cover">${i.image ? `<img src="${i.image}" onerror="this.parentElement.innerHTML='${i.type === 'game' ? '🎮' : '📱'}'">` : (i.type === 'game' ? '🎮' : '📱')}</div>
+          ${i.badge ? `<span class="badge">${i.badge}</span>` : ''}
+          <h3 style="margin:0;">${i.title}</h3>
+          <div class="meta">${i.version} ·${i.size}</div>
+          <button class="btn btn-info" onclick="alert('${i.info}')">◄ معلومات الإصدار</button>
+          <a class="btn btn-primary" href="${i.mediafire}" target="_blank">تحميل MediaFire</a>
+          <a class="btn btn-secondary" href="${i.gdrive}" target="_blank">تحميل Google Drive</a>
+        </div>
+      `).join('') : '<p class="sub" style="text-align:center;grid-column:1/-1;">قريباً سيتم إضافة المحتوى...</p>';
+    }
+
+    function goHome() {
+      document.getElementById('homeGrid').style.display = 'grid';
+      document.getElementById('backBtn').style.display = 'none';
+      document.getElementById('itemsGrid').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
