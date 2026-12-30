@@ -90,7 +90,7 @@
     }
     .cover {
       width: 100%;
-      height: 160px;
+      height: 220px;
       border-radius: 12px;
       background: #0f172a;
       display: grid;
@@ -98,7 +98,7 @@
       overflow: hidden;
       font-size: 48px;
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .cover img { width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #0c1224; }
     .badge {
       display: inline-block;
       margin: 0 auto;
@@ -207,14 +207,15 @@
         version: "v1.0",
         size: "36.5 MB",
         badge: "الإصدار الرسمي ⚡",
-        image: "images/downloader.png",
+        image: "images/downloader.jpg",
         info: "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!\n\n• يدعم التحميل من جميع وسائل التواصل الاجتماعي (يوتيوب، فيسبوك، تيك توك، إنستغرام وغيرها).\n• اختر الجودة التي تناسبك: أعلى جودة (HD) أو جودة متوسطة (SD) أو صوت فقط (MP3).\n• مجاني بالكامل — بدون إعلانات مزعجة — بدون تهنيج أو تعليق.\n• يقوم بتحديث نفسه تلقائياً عند أول دخول ليضمن لك أفضل أداء دائم.\n\nوداعاً للمواقع المليئة بالإعلانات.. كل فيديوهاتك بضغطة زر!",
         dl: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
         tg: "https://t.me/kaizen_jamal"
       }
     ];
 
-    function openSection(type) {
+    function openSection(type, push = true) {
+      if (push) history.pushState({ section: type }, "", "#" + type);
       document.getElementById("homeGrid").style.display = "none";
       document.getElementById("backBtn").style.display = "inline-block";
       var grid = document.getElementById("itemsGrid");
@@ -275,15 +276,24 @@
       });
     }
 
-    function goHome() {
+    function goHome(fromPop = false) {
+      if (!fromPop && location.hash) history.back();
       document.getElementById("homeGrid").style.display = "grid";
       document.getElementById("backBtn").style.display = "none";
       document.getElementById("itemsGrid").style.display = "none";
     }
 
+    window.addEventListener("popstate", function(e) {
+      if (e.state && e.state.section) {
+        openSection(e.state.section, false);
+      } else {
+        goHome(true);
+      }
+    });
+
     document.getElementById("btnGames").addEventListener("click", function() { openSection("game"); });
     document.getElementById("btnApps").addEventListener("click", function() { openSection("app"); });
-    document.getElementById("backBtn").addEventListener("click", goHome);
+    document.getElementById("backBtn").addEventListener("click", function() { goHome(false); });
   </script>
 </body>
 </html>
