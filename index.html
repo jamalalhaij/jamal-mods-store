@@ -41,9 +41,10 @@
       text-align: center;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
+      user-select: none;
     }
-    .hub-card:hover { transform: translateY(-4px); border-color: var(--mint); }
-    .hub-card.apps:hover { border-color: var(--amber); }
+    .hub-card:hover, .hub-card:active { transform: translateY(-4px); border-color: var(--mint); }
+    .hub-card.apps:hover, .hub-card.apps:active { border-color: var(--amber); }
     .hub-icon {
       font-size: 46px;
       width: 84px;
@@ -74,7 +75,7 @@
     }
     .items-grid {
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
     .item-card {
@@ -89,7 +90,7 @@
     }
     .cover {
       width: 100%;
-      height: 150px;
+      height: 160px;
       border-radius: 12px;
       background: #0f172a;
       display: grid;
@@ -158,19 +159,19 @@
     </header>
 
     <div id="homeGrid" class="home-grid">
-      <div class="hub-card games" onclick="openSection('game')">
+      <div class="hub-card games" id="btnGames">
         <div class="hub-icon">🎮</div>
         <h2>ألعاب أندرويد</h2>
         <p>ألعاب سيجا الكلاسيكية المعدلة (32-بت و 64-بت أوفلاين)</p>
       </div>
-      <div class="hub-card apps" onclick="openSection('app')">
+      <div class="hub-card apps" id="btnApps">
         <div class="hub-icon">📱</div>
         <h2>برامج أندرويد</h2>
         <p>تطبيقات وأدوات معدلة ومطورة بأيدي JAMAL MODS</p>
       </div>
     </div>
 
-    <button id="backBtn" class="back-btn" onclick="goHome()">↩ العودة للرئيسية</button>
+    <button id="backBtn" class="back-btn">↩ العودة للرئيسية</button>
     <div id="itemsGrid" class="items-grid"></div>
 
     <section class="about">
@@ -189,72 +190,100 @@
 
   <script>
     const ITEMS = [
-  {
-    "type": "game",
-    "title": "Streets of Rage 3",
-    "version": "v1.0",
-    "size": "9.79 MB",
-    "badge": "مضافة حديثاً 🔥",
-    "image": "images/sor3.jpg",
-    "info": "استرجع أسطورة القتال الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!
-
-• مطورة من محاكي السيجا بأداء فائق السلاسة.
-• جميع الشيتات، جميع الشخصيات، وجميع المراحل شغالة ومفتوحة.
-• تعمل على البيئتين معاً: الأجهزة الضعيفة (32-بت) والقوية (64-بت).
-• مجانية 100% — بدون أي إعلانات — خفيفة وسريعة جداً وأوفلاين بالكامل!
-
-حمّلها الآن وعِش متعة التحدي بلا حدود!",
-    "mediafire": "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/sor3-v1.apk",
-    "gdrive": "https://t.me/kaizen_jamal"
-  },
-  {
-    "type": "app",
-    "title": "Jamal Downloader",
-    "version": "v1.0",
-    "size": "36.5 MB",
-    "badge": "الإصدار الرسمي ⚡",
-    "image": "images/downloader.png",
-    "info": "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!
-
-• يدعم التحميل من جميع وسائل التواصل الاجتماعي (يوتيوب، فيسبوك، تيك توك، إنستغرام وغيرها).
-• اختر الجودة التي تناسبك: أعلى جودة (HD) أو جودة متوسطة (SD) أو صوت فقط (MP3).
-• مجاني بالكامل — بدون إعلانات مزعجة — بدون تهنيج أو تعليق.
-• يقوم بتحديث نفسه تلقائياً عند أول دخول ليضمن لك أفضل أداء دائم.
-
-وداعاً للمواقع المليئة بالإعلانات.. كل فيديوهاتك بضغطة زر!",
-    "mediafire": "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
-    "gdrive": "https://t.me/kaizen_jamal"
-  }
-];
-
-    function showInfo(idx) {
-      alert(ITEMS[idx].info);
-    }
+      {
+        type: "game",
+        title: "Streets of Rage 3",
+        version: "v1.0",
+        size: "9.79 MB",
+        badge: "مضافة حديثاً 🔥",
+        image: "images/sor3.jpg",
+        info: "استرجع أسطورة القتال الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!\n\n• مطورة من محاكي السيجا بأداء فائق السلاسة.\n• جميع الشيتات، جميع الشخصيات، وجميع المراحل شغالة ومفتوحة.\n• تعمل على البيئتين معاً: الأجهزة الضعيفة (32-بت) والقوية (64-بت).\n• مجانية 100% — بدون أي إعلانات — خفيفة وسريعة جداً وأوفلاين بالكامل!\n\nحمّلها الآن وعِش متعة التحدي بلا حدود!",
+        dl: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/sor3-v1.apk",
+        tg: "https://t.me/kaizen_jamal"
+      },
+      {
+        type: "app",
+        title: "Jamal Downloader",
+        version: "v1.0",
+        size: "36.5 MB",
+        badge: "الإصدار الرسمي ⚡",
+        image: "images/downloader.png",
+        info: "تطبيقك الشامل والأسرع لحفظ كل ما يعجبك في ثوانٍ!\n\n• يدعم التحميل من جميع وسائل التواصل الاجتماعي (يوتيوب، فيسبوك، تيك توك، إنستغرام وغيرها).\n• اختر الجودة التي تناسبك: أعلى جودة (HD) أو جودة متوسطة (SD) أو صوت فقط (MP3).\n• مجاني بالكامل — بدون إعلانات مزعجة — بدون تهنيج أو تعليق.\n• يقوم بتحديث نفسه تلقائياً عند أول دخول ليضمن لك أفضل أداء دائم.\n\nوداعاً للمواقع المليئة بالإعلانات.. كل فيديوهاتك بضغطة زر!",
+        dl: "https://github.com/jamalalhaij/jamal-mods-store/releases/download/v1.0/jamal-downloader.apk",
+        tg: "https://t.me/kaizen_jamal"
+      }
+    ];
 
     function openSection(type) {
-      document.getElementById('homeGrid').style.display = 'none';
-      document.getElementById('backBtn').style.display = 'inline-block';
-      const grid = document.getElementById('itemsGrid');
-      grid.style.display = 'grid';
-      const list = ITEMS.map((item, idx) => ({ item, idx })).filter(x => x.item.type === type);
-      grid.innerHTML = list.length ? list.map(({ item: i, idx }) => `
-        <div class="item-card">
-          <div class="cover">${i.image ? `<img src="${i.image}" onerror="this.parentElement.innerHTML='${i.type === 'game' ? '🎮' : '📱'}'">` : (i.type === 'game' ? '🎮' : '📱')}</div>
-          ${i.badge ? `<span class="badge">${i.badge}</span>` : ''}
-          <h3 style="margin:0;">${i.title}</h3>
-          <div class="meta">${i.version} · ${i.size}</div>
-          <button class="btn btn-info" onclick="showInfo(${idx})">◄ معلومات الإصدار</button>
-          <a class="btn btn-primary" href="${i.mediafire}" target="_blank">تحميل مباشر (سريع)</a>
-          <a class="btn btn-secondary" href="${i.gdrive}" target="_blank">قناة تيلجرام</a>
-        </div>
-      `).join('') : '<p class="sub" style="text-align:center;grid-column:1/-1;">قريباً سيتم إضافة المحتوى...</p>';
+      document.getElementById("homeGrid").style.display = "none";
+      document.getElementById("backBtn").style.display = "inline-block";
+      var grid = document.getElementById("itemsGrid");
+      grid.style.display = "grid";
+      grid.innerHTML = "";
+
+      ITEMS.forEach(function(item) {
+        if (item.type !== type) return;
+        var card = document.createElement("div");
+        card.className = "item-card";
+
+        var cover = document.createElement("div");
+        cover.className = "cover";
+        var img = document.createElement("img");
+        img.src = item.image;
+        img.onerror = function() { cover.textContent = (item.type === "game" ? "🎮" : "📱"); };
+        cover.appendChild(img);
+        card.appendChild(cover);
+
+        if (item.badge) {
+          var b = document.createElement("span");
+          b.className = "badge";
+          b.textContent = item.badge;
+          card.appendChild(b);
+        }
+
+        var h3 = document.createElement("h3");
+        h3.style.margin = "0";
+        h3.textContent = item.title;
+        card.appendChild(h3);
+
+        var meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = item.version + " · " + item.size;
+        card.appendChild(meta);
+
+        var infoBtn = document.createElement("button");
+        infoBtn.className = "btn btn-info";
+        infoBtn.textContent = "◄ معلومات الإصدار";
+        infoBtn.onclick = function() { alert(item.info); };
+        card.appendChild(infoBtn);
+
+        var dlBtn = document.createElement("a");
+        dlBtn.className = "btn btn-primary";
+        dlBtn.href = item.dl;
+        dlBtn.target = "_blank";
+        dlBtn.textContent = "تحميل مباشر (سريع)";
+        card.appendChild(dlBtn);
+
+        var tgBtn = document.createElement("a");
+        tgBtn.className = "btn btn-secondary";
+        tgBtn.href = item.tg;
+        tgBtn.target = "_blank";
+        tgBtn.textContent = "قناة تيلجرام";
+        card.appendChild(tgBtn);
+
+        grid.appendChild(card);
+      });
     }
 
     function goHome() {
-      document.getElementById('homeGrid').style.display = 'grid';
-      document.getElementById('backBtn').style.display = 'none';
-      document.getElementById('itemsGrid').style.display = 'none';
+      document.getElementById("homeGrid").style.display = "grid";
+      document.getElementById("backBtn").style.display = "none";
+      document.getElementById("itemsGrid").style.display = "none";
     }
+
+    document.getElementById("btnGames").addEventListener("click", function() { openSection("game"); });
+    document.getElementById("btnApps").addEventListener("click", function() { openSection("app"); });
+    document.getElementById("backBtn").addEventListener("click", goHome);
   </script>
 </body>
 </html>
