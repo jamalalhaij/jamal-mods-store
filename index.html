@@ -158,6 +158,55 @@
       font-size: 13px;
     }
     footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-box {
+      background: #131a2e;
+      color: var(--text);
+      border: 1px solid #2b3a55;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      text-align: right;
+    }
+    .modal-title {
+      margin: 0 0 12px;
+      color: var(--mint);
+      font-size: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-body {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #e2e8f0;
+      white-space: pre-line;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      margin-top: 16px;
+      width: 100%;
+      padding: 11px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -172,7 +221,7 @@
       <div class="hub-card games" id="btnGames">
         <div class="hub-icon">🎮</div>
         <h2>ألعاب أندرويد</h2>
-        <p>ألعاب سيجا الكلاسيكية المعدلة (32-بت و 64-بت أوفلاين)</p>
+        <p>ألعاب أندرويد مصممة ومطورة بأيادي JAMAL MODS</p>
       </div>
       <div class="hub-card apps" id="btnApps">
         <div class="hub-icon">📱</div>
@@ -198,8 +247,28 @@
     <footer>© 2026 JAMAL MODS — جميع الحقوق محفوظة</footer>
   </div>
 
+  <!-- نافذة معلومات الإصدار الاحترافية -->
+  <div id="infoModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">معلومات الإصدار</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <button id="modalCloseBtn" class="modal-close">إغلاق</button>
+    </div>
+  </div>
+
   <script>
     const ITEMS = [
+      {
+        type: "game",
+        title: "Aladdin (علاء الدين)",
+        version: "v1.0",
+        size: "10 MB",
+        badge: "مضافة حديثاً 🔥",
+        image: "images/aladdin.jpg",
+        info: "استرجع مغامرة علاء الدين الكلاسيكية بنسخة مطورة خصيصاً للأندرويد!\n\n• تدعم يد التحكم (الجويستيك / Joystick) بالكامل.\n• أداء فائق السلاسة بدون تقطيع.\n• تعمل على البيئتين معاً: الأجهزة الضعيفة (32-بت) والقوية (64-بت).\n• مجانية 100% — بدون أي إعلانات — خفيفة وسريعة جداً وأوفلاين بالكامل!\n\nتطوير وتعديل: JAMAL MODS",
+        dl: "https://github.com/jamalalhaij/jamal-mods-store/releases",
+        tg: "https://t.me/kaizen_jamal"
+      },
       {
         type: "game",
         title: "Streets of Rage 3",
@@ -223,6 +292,21 @@
         tg: "https://t.me/kaizen_jamal"
       }
     ];
+
+    function showModal(title, msg) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = msg;
+      document.getElementById("infoModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("infoModal").style.display = "none";
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("infoModal").addEventListener("click", function(e) {
+      if (e.target === this) closeModal();
+    });
 
     function openSection(type, push = true) {
       if (push) history.pushState({ section: type }, "", "#" + type);
@@ -265,7 +349,7 @@
         var infoBtn = document.createElement("button");
         infoBtn.className = "btn btn-info";
         infoBtn.textContent = "◄ معلومات الإصدار";
-        infoBtn.onclick = function() { alert(item.info); };
+        infoBtn.onclick = function() { showModal(item.title + " — معلومات الإصدار", item.info); };
         card.appendChild(infoBtn);
 
         var dlBtn = document.createElement("a");
